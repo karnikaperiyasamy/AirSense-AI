@@ -202,14 +202,24 @@ export const PerformanceReportPage: React.FC<PerformanceReportPageProps> = ({
                 <tr>
                   <td className="p-3 font-semibold text-white">Motor Architecture</td>
                   <td className="p-3 text-cyan-300">BLDC (Brushless DC)</td>
-                  <td className="p-3 text-slate-400">AC Induction</td>
-                  <td className="p-3 text-slate-400 font-sans">High efficiency across all speeds vs slip losses</td>
+                  <td className="p-3 text-slate-300">
+                    {baselineMetrics.motorType === 'BLDC' ? 'BLDC (Identical Motor)' : 'AC Induction (Legacy)'}
+                  </td>
+                  <td className="p-3 text-slate-400 font-sans">
+                    {baselineMetrics.motorType === 'BLDC'
+                      ? 'Identical fan motor: isolates pure algorithmic & occupancy savings'
+                      : 'Cross-technology comparison including hardware motor upgrade'}
+                  </td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold text-white">Rated Max Power</td>
                   <td className="p-3 text-cyan-300">{config.fanRatedPowerBLDC}W (at Speed 5)</td>
-                  <td className="p-3 text-slate-400">{config.fanRatedPowerBaseline}W (at Speed 5)</td>
-                  <td className="p-3 text-slate-400 font-sans">Standard market benchmark specs</td>
+                  <td className="p-3 text-slate-300">{baselineMetrics.ratedPowerWatts}W (at Speed 5)</td>
+                  <td className="p-3 text-slate-400 font-sans">
+                    {baselineMetrics.motorType === 'BLDC'
+                      ? 'Equal power rating between adaptive and baseline'
+                      : 'Standard market legacy baseline reference'}
+                  </td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold text-white">Operating Strategy</td>

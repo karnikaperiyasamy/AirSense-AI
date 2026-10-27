@@ -127,18 +127,6 @@ export function evaluateAdaptiveRecommendation(
     tempHighThreshold += 1.0;
   }
 
-  // Hysteresis calculation: if current speed was set, require exceeding threshold + hysteresis to step up,
-  // or below threshold - hysteresis to step down.
-  const isHysteresisDamping = (targetSpeed: FanSpeedLevel, currentSpeed: FanSpeedLevel, effectiveTemp: number, threshold: number): boolean => {
-    if (targetSpeed > currentSpeed && effectiveTemp < threshold + hysteresisBandC) {
-      return true; // Don't ramp up prematurely
-    }
-    if (targetSpeed < currentSpeed && effectiveTemp > threshold - hysteresisBandC) {
-      return true; // Don't ramp down prematurely
-    }
-    return false;
-  };
-
   let targetSpeed: FanSpeedLevel = 0;
   let direction: AirflowDirection = 'forward';
   let category: ControllerRecommendation['ruleCategory'] = 'comfort_cooling';
@@ -189,18 +177,37 @@ export function evaluateAdaptiveRecommendation(
     rationale = `${occupancyPrefix} + high heat load (${temperature.toFixed(1)}°C, Heat Index ${heatIndex.toFixed(1)}°C) → Maximum airflow (Level 5, ~2.35 m/s) delivers peak perceived cooling (~2.8°C).`;
   }
 
-  // 4. Apply Hysteresis Check against current speed
+  // 4. Apply Dynamic Hysteresis Deadband across all active thermal thresholds
   let hysteresisActive = false;
   const currentSpeed = currentFan.currentSpeed;
   
-  if (currentSpeed > 0 && Math.abs(targetSpeed - currentSpeed) === 1) {
-    // If the difference is only 1 speed level, check if we are within hysteresis deadband
-    const tempDelta = Math.abs(temperature - tempComfortMax);
-    if (tempDelta < hysteresisBandC) {
-      // Damped by hysteresis: maintain current speed to prevent rapid cycling
-      targetSpeed = currentSpeed;
-      hysteresisActive = true;
-      rationale += ` [Hysteresis active: stabilized at Level ${targetSpeed} to avoid hunting]`;
+  if (currentSpeed > 0 && targetSpeed !== currentSpeed) {
+    let activeThreshold: number | null = null;
+    const lowerSpeed = Math.min(currentSpeed, targetSpeed);
+    
+    if (lowerSpeed <= 1) {
+      activeThreshold = tempComfortMin;
+    } else if (lowerSpeed === 2) {
+      activeThreshold = tempComfortMax;
+    } else {
+      activeThreshold = tempHighThreshold;
+    }
+
+    if (activeThreshold !== null) {
+      // If ramping up, require exceeding threshold + hysteresisBandC
+      if (targetSpeed > currentSpeed && temperature < activeThreshold + hysteresisBandC) {
+        targetSpeed = currentSpeed;
+        hysteresisActive = true;
+      }
+      // If ramping down, require falling below threshold - hysteresisBandC
+      else if (targetSpeed < currentSpeed && temperature > activeThreshold - hysteresisBandC) {
+        targetSpeed = currentSpeed;
+        hysteresisActive = true;
+      }
+    }
+
+    if (hysteresisActive) {
+      rationale += ` [Hysteresis active: stabilized at Level ${targetSpeed} within ±${hysteresisBandC}°C deadband to prevent hunting]`;
     }
   }
 

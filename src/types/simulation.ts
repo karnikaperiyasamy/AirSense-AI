@@ -47,7 +47,9 @@ export interface PowerMetrics {
 
 export interface BaselineMetrics {
   fixedSpeed: FanSpeedLevel;
-  ratedPowerWatts: number; // e.g. 75W for traditional induction fan baseline
+  ratedPowerWatts: number;
+  motorType: 'BLDC' | 'Induction';
+  comparisonMode: 'identical_fan' | 'legacy_induction';
   instantaneousPowerWatts: number;
   cumulativeEnergyWh: number;
   costEstimateUSD: number;
@@ -105,6 +107,7 @@ export interface SimulationConfig {
   electricityRatePerKwh: number; // USD per kWh (default $0.14)
   comfortPreference: ComfortPreference;
   ecoSpeedWhenUnoccupied: FanSpeedLevel; // 0 (off) or 1 (low)
+  baselineComparisonMode: 'identical_fan' | 'legacy_induction'; // identical = isolates algorithmic savings; legacy = includes motor upgrade
 }
 
 export interface HistoricalDataPoint {

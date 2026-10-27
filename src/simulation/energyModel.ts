@@ -106,17 +106,21 @@ export function updateAdaptivePowerMetrics(
 
 /**
  * Updates baseline comparison metrics over the same time step.
- * Baseline represents standard user behaviour: fan left running at fixed speed (default Speed 3)
- * or continuous operation with an induction motor.
+ * When comparisonMode is 'identical_fan', both baseline and adaptive use the exact same
+ * motor type (BLDC) and rated wattage (e.g. 50W) to scientifically isolate the
+ * algorithmic savings (speed modulation & occupancy gating).
+ * When 'legacy_induction', compares against a traditional AC Induction motor (75W).
  */
 export function updateBaselineMetrics(
   currentMetrics: BaselineMetrics,
   fixedSpeed: FanSpeedLevel,
   ratedPowerW: number,
+  motorType: 'BLDC' | 'Induction',
+  comparisonMode: 'identical_fan' | 'legacy_induction',
   dtSec: number,
   ratePerKwh: number
 ): BaselineMetrics {
-  const powerW = calculateInstantaneousPower(fixedSpeed, ratedPowerW, 'Induction');
+  const powerW = calculateInstantaneousPower(fixedSpeed, ratedPowerW, motorType);
   const stepWh = calculateStepEnergyWh(powerW, dtSec);
   const newCumulativeWh = currentMetrics.cumulativeEnergyWh + stepWh;
   const costEstimateUSD = (newCumulativeWh / 1000) * ratePerKwh;
@@ -124,6 +128,8 @@ export function updateBaselineMetrics(
   return {
     fixedSpeed,
     ratedPowerWatts: ratedPowerW,
+    motorType,
+    comparisonMode,
     instantaneousPowerWatts: powerW,
     cumulativeEnergyWh: Number(newCumulativeWh.toFixed(4)),
     costEstimateUSD: Number(costEstimateUSD.toFixed(4)),
@@ -180,11 +186,18 @@ export function createInitialPowerMetrics(): PowerMetrics {
  */
 export function createInitialBaselineMetrics(config?: Partial<SimulationConfig>): BaselineMetrics {
   const fixedSpeed = config?.baselineSpeed ?? 3;
-  const ratedPower = config?.fanRatedPowerBaseline ?? 75;
-  const initialPower = calculateInstantaneousPower(fixedSpeed, ratedPower, 'Induction');
+  const comparisonMode = config?.baselineComparisonMode ?? 'identical_fan';
+  const isIdentical = comparisonMode === 'identical_fan';
+  const motorType: 'BLDC' | 'Induction' = isIdentical ? 'BLDC' : 'Induction';
+  const ratedPower = isIdentical
+    ? (config?.fanRatedPowerBLDC ?? 50)
+    : (config?.fanRatedPowerBaseline ?? 75);
+  const initialPower = calculateInstantaneousPower(fixedSpeed, ratedPower, motorType);
   return {
     fixedSpeed,
     ratedPowerWatts: ratedPower,
+    motorType,
+    comparisonMode,
     instantaneousPowerWatts: initialPower,
     cumulativeEnergyWh: 0,
     costEstimateUSD: 0,

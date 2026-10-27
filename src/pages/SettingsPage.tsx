@@ -349,6 +349,28 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               </select>
               <span className="text-[10px] text-slate-500 mt-1 block">Speed used for baseline comparisons</span>
             </div>
+
+            {/* Baseline Comparison Mode */}
+            <div className="sm:col-span-2 lg:col-span-3 pt-2 border-t border-slate-800">
+              <label className="block text-slate-400 mb-1.5 font-medium">
+                Baseline Comparison Mode (Engineering Audit Control)
+              </label>
+              <select
+                value={formState.baselineComparisonMode}
+                onChange={(e) => setFormState({ ...formState, baselineComparisonMode: e.target.value as any })}
+                className="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700 font-sans text-white focus:outline-none focus:border-cyan-400 text-xs font-semibold"
+              >
+                <option value="identical_fan">
+                  Identical Fan (Pure Algorithmic Optimization — BLDC 50W vs Fixed BLDC 50W) [Recommended for Fair Evaluation]
+                </option>
+                <option value="legacy_induction">
+                  Cross-Technology Comparison (Hardware + Software — BLDC 50W vs Legacy AC Induction 75W)
+                </option>
+              </select>
+              <span className="text-[11px] text-cyan-400 mt-1 block">
+                • <strong>Identical Fan</strong> ensures motor efficiency is NOT falsely attributed to the control algorithm.
+              </span>
+            </div>
           </div>
         </div>
 

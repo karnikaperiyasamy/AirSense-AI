@@ -26,6 +26,7 @@ export const DEFAULT_CONFIG: SimulationConfig = {
   electricityRatePerKwh: 0.14,
   comfortPreference: 'balanced',
   ecoSpeedWhenUnoccupied: 0,
+  baselineComparisonMode: 'identical_fan',
 };
 
 export function loadStoredConfig(): SimulationConfig {

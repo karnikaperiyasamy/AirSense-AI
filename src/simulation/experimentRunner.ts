@@ -190,9 +190,11 @@ export function runFullExperiment(
     motorType: 'BLDC',
   };
 
-  // Initialize Baseline Fan State (Fixed speed induction fan)
+  // Initialize Baseline Fan State (Configurable: identical fan vs legacy induction)
+  const isIdentical = config.baselineComparisonMode === 'identical_fan';
   const baselineSpeed = config.baselineSpeed;
-  const baselineRatedW = config.fanRatedPowerBaseline;
+  const baselineRatedW = isIdentical ? config.fanRatedPowerBLDC : config.fanRatedPowerBaseline;
+  const baselineMotorType: 'BLDC' | 'Induction' = isIdentical ? 'BLDC' : 'Induction';
 
   let adaptiveCumulativeWh = 0;
   let baselineCumulativeWh = 0;
@@ -277,7 +279,7 @@ export function runFullExperiment(
 
     // Power calculations
     const adaptivePowerW = calculateInstantaneousPower(adaptiveFan.currentSpeed, config.fanRatedPowerBLDC, 'BLDC');
-    const baselinePowerW = calculateInstantaneousPower(baselineSpeed, baselineRatedW, 'Induction');
+    const baselinePowerW = calculateInstantaneousPower(baselineSpeed, baselineRatedW, baselineMotorType);
 
     adaptiveCumulativeWh += calculateStepEnergyWh(adaptivePowerW, dtSec);
     baselineCumulativeWh += calculateStepEnergyWh(baselinePowerW, dtSec);

@@ -201,7 +201,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <span className="text-base font-normal text-slate-400">Watts</span>
             </div>
             <div className="text-xs text-slate-400 mt-1">
-              Baseline draws: <strong>{baselineMetrics.instantaneousPowerWatts.toFixed(1)}W</strong> (Speed {baselineMetrics.fixedSpeed})
+              Baseline ({baselineMetrics.motorType} Speed {baselineMetrics.fixedSpeed}): <strong>{baselineMetrics.instantaneousPowerWatts.toFixed(1)}W</strong>
             </div>
           </div>
           <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
@@ -229,22 +229,38 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           </div>
         </div>
 
-        {/* 9. Estimated Energy Savings vs Baseline */}
-        <div className="p-5 rounded-2xl glass-panel border border-emerald-500/40 shadow-xl flex items-center justify-between glow-border-green">
+        {/* 9. Estimated Energy Savings vs Baseline (Positive or Negative) */}
+        <div className={`p-5 rounded-2xl glass-panel shadow-xl flex items-center justify-between ${
+          energyComparison.energySavedPercent >= 0
+            ? 'border border-emerald-500/40 glow-border-green'
+            : 'border border-amber-500/40'
+        }`}>
           <div>
-            <div className="flex items-center space-x-1.5 text-xs text-emerald-400 mb-1 font-semibold">
-              <Leaf className="w-4 h-4 text-emerald-400" />
-              <span>Net Energy Savings vs Baseline</span>
+            <div className={`flex items-center space-x-1.5 text-xs mb-1 font-semibold ${
+              energyComparison.energySavedPercent >= 0 ? 'text-emerald-400' : 'text-amber-400'
+            }`}>
+              <Leaf className="w-4 h-4" />
+              <span>
+                {energyComparison.energySavedPercent >= 0
+                  ? 'Net Algorithmic Savings'
+                  : 'Elevated Draw for Comfort Priority'}
+              </span>
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-300">
+            <div className={`text-2xl sm:text-3xl font-extrabold font-mono ${
+              energyComparison.energySavedPercent >= 0 ? 'text-emerald-300' : 'text-amber-300'
+            }`}>
               {energyComparison.energySavedPercent >= 0 ? '+' : ''}
               {energyComparison.energySavedPercent.toFixed(1)}%
             </div>
             <div className="text-xs text-slate-300 mt-1 font-mono">
-              Saved: <strong>{energyComparison.energySavedWh.toFixed(3)} Wh</strong> (~${energyComparison.costSavedUSD.toFixed(4)})
+              Delta: <strong>{energyComparison.energySavedWh.toFixed(3)} Wh</strong> (~${energyComparison.costSavedUSD.toFixed(4)})
             </div>
           </div>
-          <div className="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+          <div className={`p-3 rounded-2xl ${
+            energyComparison.energySavedPercent >= 0
+              ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'
+              : 'bg-amber-500/15 border border-amber-500/30 text-amber-300'
+          }`}>
             <TrendingDown className="w-6 h-6" />
           </div>
         </div>

@@ -351,10 +351,16 @@ export function useSimulation() {
       );
       setPowerMetrics(newAdaptivePower);
 
+      const isIdentical = cur.config.baselineComparisonMode === 'identical_fan';
+      const baselineRatedW = isIdentical ? cur.config.fanRatedPowerBLDC : cur.config.fanRatedPowerBaseline;
+      const baselineMotor: 'BLDC' | 'Induction' = isIdentical ? 'BLDC' : 'Induction';
+
       const newBaseline = updateBaselineMetrics(
         cur.baselineMetrics,
         cur.config.baselineSpeed,
-        cur.config.fanRatedPowerBaseline,
+        baselineRatedW,
+        baselineMotor,
+        cur.config.baselineComparisonMode,
         dtSec,
         cur.config.electricityRatePerKwh
       );
