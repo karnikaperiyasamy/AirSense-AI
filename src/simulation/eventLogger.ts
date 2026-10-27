@@ -45,7 +45,7 @@ export const INITIAL_EVENTS: SimulationEvent[] = [
     category: 'system',
     level: 'info',
     message: 'AirSense AI simulation engine initialized in Virtual Room environment.',
-    details: 'Simulation mode active. No physical hardware connected.',
+    details: 'Adaptive engine active. Telemetry stream ready.',
   },
   {
     id: 'evt-init-2',

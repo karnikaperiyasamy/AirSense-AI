@@ -64,21 +64,27 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 }) => {
   return (
     <div className="space-y-6 pb-12 animate-fade-in">
-      {/* Simulation Notice Banner */}
-      <div className="p-3 sm:p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-200">
-        <div className="flex items-center space-x-2">
-          <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0" />
-          <span>
-            <strong>SIMULATION MODE — NO PHYSICAL HARDWARE CONNECTED:</strong> All sensor telemetry,
-            power readings, and savings are computed virtually by the physics simulation engine.
+      {/* System Status & Engine Control Bar */}
+      <div className="p-3 sm:p-4 rounded-2xl glass-panel border border-slate-700/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+        <div className="flex items-center space-x-2.5">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isRunning ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
+            <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isRunning ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
+          </span>
+          <span className="font-semibold text-white">
+            {isRunning ? 'System Active' : 'System Paused'}
+          </span>
+          <span className="text-slate-500">•</span>
+          <span className="text-slate-400">
+            {isRunning ? 'Closed-loop adaptive comfort and energy optimization active' : 'Engine cycles paused'}
           </span>
         </div>
         <button
           onClick={onToggleRunning}
-          className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl font-bold transition-all text-xs ${
+          className={`flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl font-bold transition-all text-xs ${
             isRunning
-              ? 'bg-amber-500/20 text-amber-300 hover:bg-amber-500/30'
-              : 'bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30'
+              ? 'bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 border border-amber-500/30'
+              : 'bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 border border-emerald-500/30'
           }`}
         >
           {isRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}

@@ -63,7 +63,7 @@ export const PerformanceReportPage: React.FC<PerformanceReportPageProps> = ({
             <span>Simulation Performance & Audit Report</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-400">
-            Formal technical evaluation prepared for atomQUEST 2026 Fan Track jury submission
+            Formal technical evaluation and audit report
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export const PerformanceReportPage: React.FC<PerformanceReportPageProps> = ({
         <div className="border-b border-slate-700/80 pb-6 flex flex-wrap justify-between items-start gap-4">
           <div>
             <div className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest mb-1">
-              atomQUEST 2026 • ROUND 2 PROTOTYPE SUBMISSION
+              TECHNICAL SPECIFICATION & EVALUATION
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
               AirSense AI — Adaptive Airflow & Energy Evaluation Report
@@ -258,7 +258,7 @@ export const PerformanceReportPage: React.FC<PerformanceReportPageProps> = ({
         {/* Sign-off footer */}
         <div className="pt-6 border-t border-slate-800 flex justify-between items-center text-[11px] text-slate-400 font-mono">
           <div>Report ID: #AS-SIM-{Date.now().toString(36).toUpperCase()}</div>
-          <div>AirSense AI Engineering Prototype • atomQUEST 2026</div>
+          <div>AirSense AI Engineering Platform</div>
         </div>
       </div>
     </div>

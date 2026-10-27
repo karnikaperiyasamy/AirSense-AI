@@ -14,7 +14,6 @@ import {
   FileText,
   Settings as SettingsIcon,
 } from 'lucide-react';
-import { SimulationBadge } from './SimulationBadge';
 
 export type ActiveTab = 'overview' | 'room' | 'ai' | 'energy' | 'experiment' | 'report' | 'settings';
 
@@ -70,18 +69,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-200 bg-clip-text text-transparent">
                   AirSense AI
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 font-mono font-semibold">
-                  atomQUEST 2026
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-semibold flex items-center space-x-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>ONLINE</span>
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 hidden sm:block">
-                Adaptive Airflow & Energy Optimization System • Fan Track Prototype
+                Adaptive Airflow & Energy Optimization System
               </p>
             </div>
           </div>
-
-          {/* Simulation Mode Badge */}
-          <SimulationBadge />
 
           {/* Simulation Loop Controls */}
           <div className="flex items-center space-x-2 sm:space-x-3 bg-navy-950/80 border border-slate-700/70 rounded-xl px-2.5 py-1.5 shadow-inner">

@@ -70,7 +70,7 @@ export function exportObjectToJson(data: unknown, filename = 'airsense_simulatio
   const payload = {
     metadata: {
       project: 'AirSense AI — Adaptive Airflow & Energy Optimization System',
-      submission: 'atomQUEST 2026 Fan Track, Round 2 prototype',
+      version: 'v1.2.4',
       generatedAt: new Date().toISOString(),
       disclaimer: 'Software simulation measurements and calculated estimates. No physical sensors connected.',
     },

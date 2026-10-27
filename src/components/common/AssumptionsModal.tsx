@@ -26,7 +26,7 @@ export const AssumptionsModal: React.FC<AssumptionsModalProps> = ({ isOpen, onCl
           </div>
           <div>
             <h2 className="text-xl font-bold text-white tracking-wide">Assumptions & Technical Limitations</h2>
-            <p className="text-xs text-cyan-400 font-mono">AirSense AI Prototype Documentation — atomQUEST 2026</p>
+            <p className="text-xs text-cyan-400 font-mono">AirSense AI System Documentation & Technical Specifications</p>
           </div>
         </div>
 

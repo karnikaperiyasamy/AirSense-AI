@@ -75,7 +75,7 @@ export function App() {
             <div className="flex items-center space-x-2 text-cyan-300">
               <Sparkles className="w-4 h-4 text-cyan-400 flex-shrink-0" />
               <span>
-                <strong>Welcome to AirSense AI:</strong> This software-only prototype demonstrates adaptive fan control and energy optimization for atomQUEST 2026.
+                <strong>Welcome to AirSense AI:</strong> Intelligent adaptive airflow control and real-time energy optimization platform.
               </span>
             </div>
             <div className="flex items-center space-x-3">
@@ -184,7 +184,7 @@ export function App() {
       <footer className="border-t border-slate-800/80 bg-navy-950 py-4 px-4 text-center text-xs text-slate-500 no-print">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <span>AirSense AI — Adaptive Airflow & Energy Optimization System</span>
-          <span className="font-mono text-[11px] text-cyan-400/80">atomQUEST 2026 Fan Track Prototype • Round 2 Submission</span>
+          <span className="font-mono text-[11px] text-cyan-400/80">Adaptive Airflow & Energy Optimization Platform</span>
           <button
             onClick={() => setIsAssumptionsOpen(true)}
             className="text-slate-400 hover:text-cyan-300 underline transition-colors"
