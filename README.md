@@ -1,7 +1,5 @@
 # AirSense AI — Adaptive Airflow & Energy Optimization System
 
-> **atomQUEST 2026 Fan Track — Round 2 Prototype Submission**  
-> *A 100% software-driven virtual simulation and intelligent energy optimization platform.*
 
 ---
 
@@ -65,7 +63,7 @@ $$\text{Cumulative Energy (Wh)} = \sum_{t} P(t) \times \frac{\Delta t_{\text{sec
 ## 🗂️ Application Structure
 
 ```text
-atomQUEST2026/
+Air sense
 ├── index.html                     # Entry HTML with custom SVG fan favicon & typography
 ├── package.json                   # Dependencies, Vitest, and build scripts
 ├── vite.config.ts                 # Relative-safe base path & Vitest setup
@@ -183,8 +181,3 @@ Because the application requires **no backend server and no paid external APIs**
 
 ---
 
-## 🏆 Submission Details
-- **Project:** AirSense AI — Adaptive Airflow & Energy Optimization System
-- **Track:** atomQUEST 2026 Fan Track
-- **Submission:** Round 2 Interactive Software Prototype
-- **License:** MIT Open Source
